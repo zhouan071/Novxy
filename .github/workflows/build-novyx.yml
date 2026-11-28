@@ -1441,6 +1441,11 @@ jobs:
       - name: Build APK debug
         run: ./gradlew assembleFossDebug --stacktrace
         working-directory: work
+        env:
+          METROLIST_DEBUG_KEYSTORE_PATH: ${{ github.workspace }}/work/ci/novyx.keystore
+          METROLIST_DEBUG_KEYSTORE_PASSWORD: novyx123
+          METROLIST_DEBUG_KEY_ALIAS: novyx
+          METROLIST_DEBUG_KEY_PASSWORD: novyx123
       - name: Build APK release
         run: ./gradlew assembleFossRelease --stacktrace
         working-directory: work
